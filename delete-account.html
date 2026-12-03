@@ -17,8 +17,8 @@
 <meta property="og:url" content="https://ofmephotos.com/delete-account.html">
 <meta property="og:image" content="https://ofmephotos.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Nunito';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/nunito-latin.woff2) format('woff2');}</style>
 <style>
   :root { --coral:#F2685C; --cream:#FDF6EC; --navy:#312F4F; --muted:#6F6C8F; }
   * { margin:0; box-sizing:border-box; }
@@ -41,7 +41,8 @@
     background:var(--coral); color:#fff; font-weight:800; font-size:14px;
     display:flex; align-items:center; justify-content:center;
   }
-  a { color:var(--coral); font-weight:700; }
+  a { color:#BF4336; font-weight:700; } /* darker coral: readable small text (4.8:1) */
+  a.wordmark { color:var(--coral); }
   footer { border-top:1px solid #F0E1D2; padding:28px 0 0; margin-top:40px; text-align:center; font-size:14px; color:var(--muted); }
   footer a { margin:0 10px; text-decoration:none; }
 </style>

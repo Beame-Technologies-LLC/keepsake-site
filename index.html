@@ -5,6 +5,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Decide the hero layout BEFORE the first paint. Switching it later (after the
+     scripts at the bottom load) moved the whole first screen and scored 0.8 on
+     Google's layout-shift check (limit 0.1). The bottom script puts .no-motion
+     back if the animation libraries fail to load. -->
+<script>if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.remove('no-motion');</script>
 <meta name="apple-itunes-app" content="app-id=6795265465, affiliate-data=pt=129142478&amp;ct=website&amp;mt=8">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -59,11 +64,10 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="hero/poster.webp" media="(orientation: landscape)">
-<link rel="preload" as="image" href="hero/poster-v.webp" media="(orientation: portrait)">
+<link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Nunito';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/nunito-latin.woff2) format('woff2');}</style>
+<link rel="preload" as="image" href="hero/frames/f001.webp" media="(orientation: landscape)">
+<link rel="preload" as="image" href="hero/frames-v/f001.webp" media="(orientation: portrait)">
 <style>
   :root { --coral:#F2685C; --cream:#FDF6EC; --navy:#312F4F; --yellow:#F5B940; --teal:#2FA795; --muted:#6F6C8F; }
   * { margin:0; box-sizing:border-box; }
@@ -98,7 +102,7 @@
   .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin:44px 0 8px; }
   .step { background:#fff; border:1px solid #F0E1D2; border-radius:20px; padding:22px; text-align:center; }
   .step .n { width:34px; height:34px; border-radius:50%; background:var(--coral); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto 12px; }
-  .step h3 { font-size:17px; font-weight:800; margin-bottom:6px; }
+  .step h2 { font-size:17px; font-weight:800; margin-bottom:6px; }
   .step p { font-size:14px; color:var(--muted); font-weight:700; }
 
   /* full-bleed video stories */
@@ -119,17 +123,18 @@
     .story { margin:36px 16px; }
     .story video, .story img.fallback { border-radius:20px; }
     .story .caption {
-      position:static; background:var(--coral); margin-top:10px;
+      /* darker coral: white text on the brand coral was 3.0:1 (now 5.2:1), under the 4.5:1 reading minimum */
+      position:static; background:#BF4336; margin-top:10px;
       border-radius:20px; padding:18px 18px 20px; text-align:center;
     }
     .story h2 { font-size:22px; }
-    .story p { font-size:14px; margin-left:auto; margin-right:auto; }
+    .story p { font-size:14px; margin-left:auto; margin-right:auto; opacity:1; }
   }
 
   .promise-caption { background:linear-gradient(transparent, rgba(49,47,79,.94) 55%); }
   .promise-caption p { max-width:640px; }
   footer { border-top:1px solid #F0E1D2; padding:28px 0 48px; text-align:center; font-size:14px; color:var(--muted); }
-  footer a { color:var(--coral); font-weight:700; text-decoration:none; margin:0 10px; }
+  footer a { color:#BF4336; font-weight:700; text-decoration:none; margin:0 10px; }
 </style>
 <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
 </head>
@@ -146,7 +151,7 @@
     <div class="titles" id="filmTitles">
       <div class="wordmark">OfMe</div>
       <div class="tagline">Create an OfMe! 📸</div>
-      <div class="stores" style="pointer-events:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 6px;margin-top:14px"><a href="https://apps.apple.com/us/app/id6795265465" aria-label="Download OfMe on the App Store" style="display:inline-flex"><img src="media/app-store-badge.svg" alt="Download on the App Store" width="138" height="46"></a><a href="https://play.google.com/store/apps/details?id=com.beametechnologies.keepsake" aria-label="Get OfMe on Google Play" style="display:inline-flex"><img src="media/google-play-badge.png" alt="Get it on Google Play" width="176" height="68"></a></div>
+      <div class="stores" style="pointer-events:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 6px;margin-top:14px"><a href="https://apps.apple.com/us/app/id6795265465" aria-label="Download OfMe on the App Store" style="display:inline-flex"><img src="media/app-store-badge.svg" alt="Download on the App Store" width="138" height="46" fetchpriority="high"></a><a href="https://play.google.com/store/apps/details?id=com.beametechnologies.keepsake" aria-label="Get OfMe on Google Play" style="display:inline-flex"><img src="media/google-play-badge.png" alt="Get it on Google Play" width="176" height="68" fetchpriority="high"></a></div>
     </div>
   </div>
 </section>
@@ -219,9 +224,9 @@
   </section>
 
   <section class="steps">
-    <div class="step"><div class="n">1</div><h3>Request</h3><p>Pick your spot and a package, from $9.99 for 5 minutes to $64.99 for an hour. Want pro glass? Pro Camera is coming soon.</p></div>
-    <div class="step"><div class="n">2</div><h3>Track</h3><p>A nearby photographer accepts and heads your way. You watch them arrive on a live map.</p></div>
-    <div class="step"><div class="n">3</div><h3>Shoot &amp; Receive</h3><p>Photos are taken in the app and land in your album as they're shot. Rate your photographer, tip if you loved it.</p></div>
+    <div class="step"><div class="n">1</div><h2>Request</h2><p>Pick your spot and a package, from $9.99 for 5 minutes to $64.99 for an hour. Want pro glass? Pro Camera is coming soon.</p></div>
+    <div class="step"><div class="n">2</div><h2>Track</h2><p>A nearby photographer accepts and heads your way. You watch them arrive on a live map.</p></div>
+    <div class="step"><div class="n">3</div><h2>Shoot &amp; Receive</h2><p>Photos are taken in the app and land in your album as they're shot. Rate your photographer, tip if you loved it.</p></div>
   </section>
 </main>
 
@@ -262,7 +267,7 @@
   }
 
   // The scroll film: progressive enhancement only.
-  if (reduced || !hasLibs) return; // html keeps its default .no-motion fallback
+  if (reduced || !hasLibs) { document.documentElement.classList.add('no-motion'); return; } // plain poster fallback
   document.documentElement.classList.remove('no-motion');
 
   // Two films, one per screen shape. Each is trimmed to where its motion
