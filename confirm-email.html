@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Confirm your email | OfMe</title>
+<!-- The email confirmation page. Moved here from the server 2026-12-04 because
+     Supabase shows function pages as plain text. The link's token is read from
+     the address, removed from the address bar at once, and sent only to OfMe's
+     own server when the button is tapped. Nothing on this page loads from any
+     other site, so the token cannot leak to a third party. Opening the page
+     consumes nothing: mail scanners open links, so only the tap confirms. -->
+<style>
+  body {
+    margin: 0; padding: 24px; min-height: 100vh; box-sizing: border-box;
+    display: flex; align-items: center; justify-content: center;
+    background: #FDF6EC; color: #312F4F;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    text-align: center;
+  }
+  main { max-width: 420px; }
+  .mark { font-size: 28px; font-weight: 800; color: #F2685C; margin: 0 0 20px; }
+  h1 { font-size: 24px; margin: 0 0 12px; }
+  p { font-size: 16px; line-height: 1.5; margin: 0 0 28px; color: #4a4766; }
+  button {
+    display: inline-block; padding: 14px 32px; border: 0; border-radius: 999px;
+    background: #F2685C; color: #fff; font-size: 17px; font-weight: 700;
+    font-family: inherit; cursor: pointer;
+  }
+  button[disabled] { opacity: .6; cursor: default; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="mark">OfMe</div>
+  <h1 id="heading">Confirm your email</h1>
+  <p id="message">One tap and this address is confirmed for your OfMe account.</p>
+  <button id="confirm" type="button">Confirm my email</button>
+  <noscript><p>Please turn on JavaScript in your browser to confirm your email.</p></noscript>
+</main>
+<script>
+(function () {
+  var ENDPOINT = 'https://iyzbrvzqlowbtptugzud.supabase.co/functions/v1/verify-email-confirm';
+  var SHAPE = /^[A-Za-z0-9_-]{16,128}$/;
+  var WORDS = {
+    ok: ['Email confirmed', 'Thank you. You can close this window and head back to the OfMe app.'],
+    not_found: ['This link is not valid', 'Open the most recent confirmation email we sent you, or ask for a new one from the OfMe app.'],
+    used: ['This link was already used', 'Each link works once. If the OfMe app still shows your email unconfirmed, ask for a new link from the app.'],
+    superseded: ['A newer link replaced this one', 'Open the most recent confirmation email we sent you. Only the newest link works.'],
+    expired: ['This link expired', 'Confirmation links do not last forever. Ask for a new one from the OfMe app and we will send a fresh link.'],
+    email_changed: ['Your email changed', 'This link was sent to a different address than the one on your account now. Ask for a new link from the OfMe app.'],
+    server_error: ['Something went wrong on our end', 'Please try that link again in a minute. If it keeps failing, ask for a new link from the OfMe app.'],
+    offline: ['We could not reach OfMe', 'Check your connection and tap the button again.']
+  };
+  var h = document.getElementById('heading');
+  var m = document.getElementById('message');
+  var b = document.getElementById('confirm');
+  function show(key, keepButton) {
+    var w = WORDS[key] || WORDS.not_found;
+    h.textContent = w[0]; m.textContent = w[1];
+    b.hidden = !keepButton; b.disabled = false; b.textContent = 'Confirm my email';
+  }
+  var token = new URLSearchParams(window.location.search).get('token') || '';
+  // Take the token out of the address bar (and so out of anything that later
+  // reads the address). It stays in this page's memory until the tap.
+  if (window.history && history.replaceState) history.replaceState(null, '', window.location.pathname);
+  if (!SHAPE.test(token)) { show('not_found', false); return; }
+  b.addEventListener('click', function () {
+    b.disabled = true; b.textContent = 'Confirming...';
+    var body = new URLSearchParams(); body.set('token', token);
+    fetch(ENDPOINT, { method: 'POST', body: body, headers: { 'Accept': 'application/json' }, referrerPolicy: 'no-referrer', credentials: 'omit', cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.ok) { show('ok', false); return; }
+        var reason = d && d.reason;
+        show(reason, reason === 'server_error');
+      })
+      .catch(function () { show('offline', true); });
+  });
+})();
+</script>
+</body>
+</html>
