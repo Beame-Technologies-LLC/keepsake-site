@@ -1,6 +1,6 @@
 # OfMe
 
-> OfMe is an on-demand photography app by Beame Technologies LLC. Customers book a photographer who comes to their location for a short session. Photos are taken in the app and delivered to the customer's private in-app album, and the app is built so photographers do not keep copies.
+> OfMe is an on demand photography app by Beame Technologies LLC. Customers book a photographer who comes to their location for a short session. Photos are taken in the app and delivered to the customer's private album in the app, and the app is built so photographers do not keep copies.
 
 ## About
 
@@ -23,4 +23,4 @@ Sessions run from 5 minutes to an hour, priced $9.99 to $64.99. A session can be
 ## Contact
 
 - Support email: support@ofmephotos.com
-- In-app support: the "Get help" screen on the Profile tab, which opens a support ticket.
+- Support in the app: the "Get help" screen on the Profile tab, which opens a support ticket.
