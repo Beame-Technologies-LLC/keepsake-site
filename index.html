@@ -388,5 +388,25 @@
   resize();
 })();
 </script>
+<script>
+// 12-04 (Ryan, "fix Pinterest"): a tagged link to the home page (ofmephotos.com/?s=pinterest)
+// tags the store buttons the same way the download page does, with no redirect, because
+// Pinterest refuses pins whose page sends visitors elsewhere. Same rules as get.html.
+(function () {
+  var s = '';
+  try { s = (new URLSearchParams(location.search).get('s') || '').toLowerCase(); } catch (e) {}
+  if (!/^[a-z0-9-]{1,30}$/.test(s)) return;
+  var APPLE_PT = '129142478';
+  var links = document.querySelectorAll('a[href^="https://apps.apple.com/us/app/id6795265465"], a[href^="https://play.google.com/store/apps/details?id=com.beametechnologies.keepsake"]');
+  for (var i = 0; i < links.length; i++) {
+    var a = links[i], h = a.getAttribute('href');
+    if (h.indexOf('play.google.com') !== -1) {
+      a.setAttribute('href', 'https://play.google.com/store/apps/details?id=com.beametechnologies.keepsake&referrer=' + encodeURIComponent('utm_source=' + s.split('-')[0] + '&utm_medium=social&utm_campaign=' + s));
+    } else {
+      a.setAttribute('href', 'https://apps.apple.com/us/app/id6795265465?pt=' + APPLE_PT + '&ct=' + s + '&mt=8');
+    }
+  }
+})();
+</script>
 </body>
 </html>
