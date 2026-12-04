@@ -48,12 +48,12 @@
   var SHAPE = /^[A-Za-z0-9_-]{16,128}$/;
   var WORDS = {
     ok: ['Email confirmed', 'Thank you. You can close this window and head back to the OfMe app.'],
-    not_found: ['This link is not valid', 'Open the most recent confirmation email we sent you, or ask for a new one from the OfMe app.'],
-    used: ['This link was already used', 'Each link works once. If the OfMe app still shows your email unconfirmed, ask for a new link from the app.'],
+    not_found: ['This link is not valid', 'Open the most recent confirmation email we sent you, or write to support@ofmephotos.com and we will send a new link.'],
+    used: ['This link was already used', 'Each link works once. If your email is still not confirmed, write to support@ofmephotos.com and we will send a new link.'],
     superseded: ['A newer link replaced this one', 'Open the most recent confirmation email we sent you. Only the newest link works.'],
-    expired: ['This link expired', 'Confirmation links do not last forever. Ask for a new one from the OfMe app and we will send a fresh link.'],
-    email_changed: ['Your email changed', 'This link was sent to a different address than the one on your account now. Ask for a new link from the OfMe app.'],
-    server_error: ['Something went wrong on our end', 'Please try that link again in a minute. If it keeps failing, ask for a new link from the OfMe app.'],
+    expired: ['This link expired', 'Confirmation links last 24 hours. Write to support@ofmephotos.com and we will send a new link.'],
+    email_changed: ['Your email changed', 'This link was sent to a different address than the one on your account now. Write to support@ofmephotos.com and we will send a new link.'],
+    server_error: ['Something went wrong on our end', 'Please try that link again in a minute. If it keeps failing, write to support@ofmephotos.com.'],
     offline: ['We could not reach OfMe', 'Check your connection and tap the button again.']
   };
   var h = document.getElementById('heading');
