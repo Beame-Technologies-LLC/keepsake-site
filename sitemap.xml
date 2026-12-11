@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://ofmephotos.com/privacy.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -46,4 +46,10 @@
   <url><loc>https://ofmephotos.com/blog/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://ofmephotos.com/blog/christmas-card-photo-ideas/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://ofmephotos.com/blog/holiday-photos/</loc><lastmod>2026-12-04</lastmod></url>
+  <url>
+    <loc>https://ofmephotos.com/careers.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
 </urlset>
