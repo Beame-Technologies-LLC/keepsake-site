@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-itunes-app" content="app-id=6795265465, affiliate-data=pt=129142478&amp;ct=website&amp;mt=8">
 <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>How OfMe works and what it costs | OfMe</title>
@@ -228,5 +229,37 @@
   <div style="margin-top:6px;font-size:12px">OfMe and the OfMe logo are trademarks of Beame Technologies LLC. Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</div>
 </footer>
 </div>
+<!-- Pinned "Get the app" bar, phones only: shows once the store buttons are out of view. -->
+<style>
+  #getbar { display:none; }
+  @media (max-width:700px) {
+    #getbar { display:flex; position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); z-index:9000; align-items:center; justify-content:space-between; gap:12px; padding:10px 10px 10px 18px; border-radius:999px; background:rgba(253,246,236,.94); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); box-shadow:0 8px 28px rgba(49,47,79,.18); font-family:'Nunito',system-ui,sans-serif; transform:translateY(140%); opacity:0; transition:transform .35s ease, opacity .35s ease; pointer-events:none; }
+    #getbar.on { transform:none; opacity:1; pointer-events:auto; }
+    #getbar span { color:#312F4F; font-weight:800; font-size:16px; line-height:1.2; }
+    #getbar a { flex:none; background:#F2685C; color:#fff; font-weight:800; font-size:16px; text-decoration:none; padding:11px 20px; border-radius:999px; }
+  }
+</style>
+<div id="getbar" aria-hidden="true"><span>Create an OfMe! 📸</span><a href="/get.html?s=website-bar" tabindex="-1">Get the app</a></div>
+<script>
+(function () {
+  var bar = document.getElementById('getbar');
+  if (!bar || !('IntersectionObserver' in window)) return;
+  var stores = document.querySelectorAll('.stores');
+  var seen = new Set();
+  function update() {
+    var on = seen.size === 0 && window.scrollY > window.innerHeight * 0.6;
+    bar.classList.toggle('on', on);
+    bar.setAttribute('aria-hidden', on ? 'false' : 'true');
+    bar.querySelector('a').tabIndex = on ? 0 : -1;
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+    update();
+  });
+  stores.forEach(function (s) { io.observe(s); });
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+</script>
 </body>
 </html>
