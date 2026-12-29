@@ -451,13 +451,13 @@
 (function () {
   var s = '';
   try { s = (new URLSearchParams(location.search).get('s') || '').toLowerCase(); } catch (e) {}
-  if (!/^[a-z0-9-]{1,30}$/.test(s)) return;
+  if (!/^[a-z0-9_-]{1,30}$/.test(s)) return;
   var APPLE_PT = '129142478';
   var links = document.querySelectorAll('a[href^="https://apps.apple.com/us/app/id6795265465"], a[href^="https://play.google.com/store/apps/details?id=com.beametechnologies.keepsake"]');
   for (var i = 0; i < links.length; i++) {
     var a = links[i], h = a.getAttribute('href');
     if (h.indexOf('play.google.com') !== -1) {
-      a.setAttribute('href', 'https://play.google.com/store/apps/details?id=com.beametechnologies.keepsake&referrer=' + encodeURIComponent('utm_source=' + s.split('-')[0] + '&utm_medium=social&utm_campaign=' + s));
+      a.setAttribute('href', 'https://play.google.com/store/apps/details?id=com.beametechnologies.keepsake&referrer=' + encodeURIComponent('utm_source=' + s.split(/[-_]/)[0] + '&utm_medium=social&utm_campaign=' + s));
     } else {
       a.setAttribute('href', 'https://apps.apple.com/us/app/id6795265465?pt=' + APPLE_PT + '&ct=' + s + '&mt=8');
     }
