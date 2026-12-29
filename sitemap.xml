@@ -52,4 +52,21 @@
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
+
+  <url><loc>https://ofmephotos.com/photographers/</loc></url>
+  <url><loc>https://ofmephotos.com/photographers/florida/</loc></url>
+  <url><loc>https://ofmephotos.com/photographers/florida/orlando/</loc></url>
+  <url><loc>https://ofmephotos.com/photographers/florida/orlando/kissimmee/</loc></url>
+  <url><loc>https://ofmephotos.com/photographers/florida/orlando/orlando/</loc></url>
+  <url><loc>https://ofmephotos.com/photographers/florida/orlando/winter-park/</loc></url>
+  <url><loc>https://ofmephotos.com/photographers/florida/tampa-bay/</loc></url>
+  <url><loc>https://ofmephotos.com/photographers/florida/tampa-bay/clearwater/</loc></url>
+  <url><loc>https://ofmephotos.com/photographers/florida/tampa-bay/st-pete-beach/</loc></url>
+  <url><loc>https://ofmephotos.com/photographers/florida/tampa-bay/st-petersburg/</loc></url>
+  <url><loc>https://ofmephotos.com/photographers/florida/tampa-bay/tampa/</loc></url>
+  <url><loc>https://ofmephotos.com/photographers/north-carolina/</loc></url>
+  <url><loc>https://ofmephotos.com/photographers/north-carolina/triad/</loc></url>
+  <url><loc>https://ofmephotos.com/photographers/north-carolina/triad/greensboro/</loc></url>
+  <url><loc>https://ofmephotos.com/photographers/north-carolina/triad/high-point/</loc></url>
+  <url><loc>https://ofmephotos.com/photographers/north-carolina/triad/winston-salem/</loc></url>
 </urlset>
