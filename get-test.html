@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>OfMe download test</title>
+<script>
+// TEST PAGE for the download link inside the Facebook and Instagram browsers. Not linked from anywhere.
+// Same tag rules as get.html. Nothing is redirected before the page has been drawn, so a blocked
+// redirect leaves a visible page with a button instead of a blank screen.
+(function () {
+  var ua = navigator.userAgent || '';
+  var q = {};
+  try { var p = new URLSearchParams(location.search); q.s = (p.get('s') || '').toLowerCase(); q.auto = p.get('auto') === '1'; } catch (e) { q.s = ''; q.auto = false; }
+  var s = /^[a-z0-9_-]{1,30}$/.test(q.s) ? q.s : '';
+  var id = '6795265465', pkg = 'com.beametechnologies.keepsake', pt = '129142478';
+  var appleQ = s ? '?pt=' + pt + '&ct=' + s + '&mt=8' : '';
+  var ref = s ? '&referrer=' + encodeURIComponent('utm_source=' + s.split(/[-_]/)[0] + '&utm_medium=social&utm_campaign=' + s) : '';
+  var isAndroid = /android/i.test(ua);
+  var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var inFacebook = /FBAN|FBAV|FB_IAB|FBIOS|FB4A|Messenger/i.test(ua);
+  var inInstagram = /Instagram/i.test(ua);
+  window.OFME_TEST = {
+    auto: q.auto, isAndroid: isAndroid, isIOS: isIOS,
+    where: (inFacebook ? 'Facebook or Messenger' : inInstagram ? 'Instagram' : 'a normal browser') + ' on ' + (isIOS ? 'iPhone' : isAndroid ? 'Android' : 'a computer'),
+    a: isAndroid ? 'https://play.google.com/store/apps/details?id=' + pkg + ref : 'https://apps.apple.com/us/app/id' + id + appleQ,
+    b: isAndroid ? 'market://details?id=' + pkg + ref : 'itms-apps://apps.apple.com/us/app/id' + id + appleQ
+  };
+})();
+</script>
+<style>
+  * { margin:0; box-sizing:border-box; }
+  body { font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; background:#FDF6EC; color:#312F4F; line-height:1.5; min-height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; }
+  main { max-width:420px; width:100%; }
+  h1 { font-size:48px; font-weight:800; color:#F2685C; line-height:1; }
+  h2 { font-size:26px; font-weight:800; margin-top:18px; line-height:1.2; }
+  p { font-size:17px; color:#6F6C8F; margin-top:10px; }
+  a.btn { display:block; margin:16px auto 0; padding:18px 16px; border-radius:16px; background:#BF4336; color:#fff; font-size:19px; font-weight:800; text-decoration:none; }
+  a.btn.alt { background:#312F4F; }
+  .note { margin-top:26px; padding:12px; border-radius:12px; background:#fff; border:1px solid #F0E1D2; font-size:14px; color:#312F4F; }
+</style>
+</head>
+<body>
+<main>
+  <h1>OfMe</h1>
+  <h2>Be in your own photos.</h2>
+  <p>A photographer comes to you. Sessions from $9.99.</p>
+  <a class="btn" id="a" href="#">Button A</a>
+  <a class="btn alt" id="b" href="#">Button B</a>
+  <div class="note" id="note">Test page</div>
+</main>
+<script>
+(function () {
+  var t = window.OFME_TEST;
+  var store = t.isAndroid ? 'Google Play' : 'the App Store';
+  document.getElementById('a').href = t.a;
+  document.getElementById('a').textContent = 'Button A: open ' + store;
+  document.getElementById('b').href = t.b;
+  document.getElementById('b').textContent = 'Button B: open ' + store;
+  document.getElementById('note').textContent = 'Test page. You are in ' + t.where + '. ' + (t.auto ? 'Automatic test: the store should open by itself in about a second.' : 'Button test: tap A, come back, then tap B.');
+  if (t.auto && (t.isAndroid || t.isIOS)) {
+    // Wait until the page has been drawn, then try the store. If the browser blocks it, this page stays on screen.
+    var go = function () { setTimeout(function () { location.href = t.a; }, 700); };
+    if (window.requestAnimationFrame) { requestAnimationFrame(function () { requestAnimationFrame(go); }); } else { go(); }
+  }
+})();
+</script>
+</body>
+</html>
