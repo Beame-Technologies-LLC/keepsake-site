@@ -59,19 +59,25 @@
 <style>@font-face{font-family:'Nunito';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/nunito-latin.woff2) format('woff2');}</style>
 <style>
   * { margin:0; box-sizing:border-box; }
-  body { font-family:'Nunito',sans-serif; background:#FDF6EC; color:#312F4F; line-height:1.6; min-height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; }
-  main { width:100%; max-width:460px; margin:0 auto; }
-  .icon { width:92px; height:92px; border-radius:22px; display:block; margin:0 auto 14px; box-shadow:0 6px 22px rgba(49,47,79,.16); }
-  h1 { font-size:52px; font-weight:800; color:#F2685C; letter-spacing:-1px; line-height:1; }
-  h2 { font-size:28px; font-weight:800; color:#312F4F; line-height:1.2; margin-top:18px; }
-  p { font-size:18px; color:#6F6C8F; margin-top:10px; }
-  .card { background:#fff; border:1px solid #F0E1D2; border-radius:22px; padding:24px 18px 22px; margin-top:26px; box-shadow:0 8px 30px rgba(49,47,79,.08); }
-  .card h3 { font-size:23px; font-weight:800; color:#312F4F; line-height:1.25; }
-  .card p { font-size:16px; color:#6F6C8F; margin-top:8px; }
-  .stores { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 10px; margin-top:16px; }
+  body { font-family:'Nunito',system-ui,sans-serif; background:#FDF6EC; color:#312F4F; line-height:1.5; min-height:100vh; text-align:center; }
+  .band { background:linear-gradient(160deg,#F2685C 0%,#E2574A 100%); border-radius:0 0 34px 34px; padding:22px 20px 96px; }
+  .brand { display:flex; align-items:center; justify-content:center; gap:12px; }
+  .brand img { width:52px; height:52px; border-radius:14px; border:3px solid #fff; box-shadow:0 4px 14px rgba(49,47,79,.22); }
+  h1 { font-size:40px; font-weight:800; color:#fff; letter-spacing:-.5px; line-height:1; }
+  main { width:100%; max-width:480px; margin:-74px auto 0; padding:0 18px 28px; }
+  .card { background:#fff; border:1px solid #F0E1D2; border-radius:26px; padding:24px 18px 22px; box-shadow:0 14px 40px rgba(49,47,79,.16); }
+  .card h2 { font-size:25px; font-weight:800; color:#312F4F; line-height:1.2; }
+  .card p { font-size:16px; color:#6F6C8F; margin-top:6px; }
+  .stores { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 10px; margin-top:14px; }
   .stores a { margin:0; display:inline-flex; }
-  .small { font-size:12px; margin-top:28px; max-width:520px; margin-left:auto; margin-right:auto; }
+  .photo { position:relative; margin-top:18px; border-radius:26px; overflow:hidden; box-shadow:0 10px 30px rgba(49,47,79,.14); background:#312F4F; }
+  .photo img { display:block; width:100%; height:380px; object-fit:cover; object-position:38% 50%; transform:scale(1.14); transform-origin:42% 100%; }
+  .photo .words { position:absolute; left:0; right:0; top:0; padding:20px 16px 64px; background:linear-gradient(to bottom,rgba(30,28,52,.94) 0%,rgba(30,28,52,.78) 58%,rgba(30,28,52,0) 100%); }
+  .photo h3 { font-size:27px; font-weight:800; color:#fff; line-height:1.15; }
+  .photo p { font-size:16px; color:#fff; margin-top:6px; }
+  .more { margin-top:20px; font-size:17px; }
   a.home { color:#BF4336; font-weight:800; text-decoration:none; }
+  .small { font-size:12px; color:#6F6C8F; margin:24px auto 0; max-width:520px; }
 </style>
 </head>
 <body>
@@ -117,17 +123,23 @@
 })();
 </script>
 <!-- /ofme-menu -->
+<div class="band">
+  <div class="brand"><img src="/icon-192.png" alt="" width="52" height="52"><h1>OfMe<sup style="font-size:.4em">™</sup></h1></div>
+</div>
 <main>
-  <img class="icon" src="/icon-192.png" alt="" width="92" height="92">
-  <h1>OfMe<sup style="font-size:.4em">™</sup></h1>
-  <h2>Be in your own photos.</h2>
-  <p>A photographer comes to you. Sessions from $9.99.</p>
   <div class="card">
-    <h3 id="status-title">Get the OfMe app</h3>
+    <h2 id="status-title">Get the OfMe app</h2>
     <p id="status-note">Choose your store below.</p>
     <div class="stores"><a id="store-apple" href="https://apps.apple.com/us/app/id6795265465" aria-label="Download OfMe on the App Store"><img src="media/app-store-badge.svg" alt="Download on the App Store" width="192" height="64"></a><a id="store-play" href="https://play.google.com/store/apps/details?id=com.beametechnologies.keepsake" aria-label="Get OfMe on Google Play"><img src="media/google-play-badge.png" alt="Get it on Google Play" width="217" height="84"></a></div>
   </div>
-  <p style="margin-top:22px"><a class="home" href="/">See how it works</a></p>
+  <div class="photo">
+    <img src="media/clip4b-poster.webp" alt="A photographer taking a photo of a family in a park with a phone" width="960" height="540">
+    <div class="words">
+      <h3>Be in your own photos.</h3>
+      <p>A photographer comes to you. Sessions from $9.99.</p>
+    </div>
+  </div>
+  <p class="more"><a class="home" href="/">See how it works</a></p>
   <script>(function () {
     // The two store buttons above are plain links and work with no script. This adds the source tag to them,
     // shows only the button for this kind of phone, says what is happening, and then opens the store once the
