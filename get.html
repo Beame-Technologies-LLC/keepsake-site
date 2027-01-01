@@ -38,9 +38,19 @@
     play += '&referrer=' + encodeURIComponent('utm_source=' + s.split(/[-_]/)[0] + '&utm_medium=social&utm_campaign=' + s);
     if (APPLE_PT) { apple += '?pt=' + APPLE_PT + '&ct=' + s + '&mt=8'; }
   }
-  window.OFME_STORE = { apple: apple, play: play };
-  if (/android/i.test(ua)) { location.replace(play); return; }
-  if (/iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) { location.replace(apple); }
+  // Nothing is redirected here any more. The page is drawn first, and the script after the store buttons opens the
+  // store once it is on screen. Reason (seen on a real iPhone, 2027-01-01): Facebook's and Messenger's browser on
+  // iPhone refuses a jump to the App Store that was not started by a tap, and the old jump from here left a blank page.
+  // In that browser a tap on the store button does open the App Store, so there we wait for the tap.
+  var isAndroid = /android/i.test(ua);
+  var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var inMeta = /FBAN|FBAV|FB_IAB|FBIOS|FB4A|Messenger/i.test(ua);
+  var go = '';
+  if (isAndroid) { go = play; }
+  // iPhone: open the store by itself only in Instagram and in real browsers (their name includes "Safari/").
+  // Every other in app browser on iPhone waits for the tap.
+  else if (isIOS && !inMeta && (/Instagram/i.test(ua) || /Safari\//.test(ua))) { go = apple; }
+  window.OFME_STORE = { apple: apple, play: play, go: go, phone: isAndroid ? 'android' : isIOS ? 'ios' : '' };
 })();
 </script>
 <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -102,7 +112,22 @@
   <p>A photographer at your spot, in minutes. Get the app:</p>
   <div class="stores" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 8px;margin-top:20px"><a id="store-apple" href="https://apps.apple.com/us/app/id6795265465" aria-label="Download OfMe on the App Store" style="margin:0;display:inline-flex"><img src="media/app-store-badge.svg" alt="Download on the App Store" width="162" height="54"></a><a id="store-play" href="https://play.google.com/store/apps/details?id=com.beametechnologies.keepsake" aria-label="Get OfMe on Google Play" style="margin:0;display:inline-flex"><img src="media/google-play-badge.png" alt="Get it on Google Play" width="207" height="80"></a></div>
   <p><a class="home" href="/">See how it works</a></p>
-  <script>(function () { var st = window.OFME_STORE; if (!st) { return; } document.getElementById('store-apple').href = st.apple; document.getElementById('store-play').href = st.play; })();</script>
+  <script>(function () {
+    // The two store buttons above are plain links and work with no script. This adds the source tag to them,
+    // hides the button for the other kind of phone, and then opens the store once the page is on screen.
+    var st = window.OFME_STORE; if (!st) { return; }
+    var a = document.getElementById('store-apple'), p = document.getElementById('store-play');
+    a.href = st.apple; p.href = st.play;
+    if (st.phone === 'ios') { p.style.display = 'none'; }
+    if (st.phone === 'android') { a.style.display = 'none'; }
+    if (!st.go) { return; }
+    // Once per visit, so pressing Back from the store lands on this page and stays here.
+    var seen = false;
+    try { seen = sessionStorage.getItem('ofme_go') === '1'; sessionStorage.setItem('ofme_go', '1'); } catch (e) {}
+    if (seen) { return; }
+    var go = function () { setTimeout(function () { location.href = st.go; }, 300); };
+    if (window.requestAnimationFrame) { requestAnimationFrame(function () { requestAnimationFrame(go); }); } else { go(); }
+  })();</script>
   <p class="small">© 2026 Beame Technologies LLC. All rights reserved. OfMe and the OfMe logo are trademarks of Beame Technologies LLC. Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
 </main>
 <!-- Visit counts for this website. No cookies. Described in the Privacy Policy, Section 1. -->
