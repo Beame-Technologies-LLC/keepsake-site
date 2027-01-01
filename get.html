@@ -39,18 +39,20 @@
     if (APPLE_PT) { apple += '?pt=' + APPLE_PT + '&ct=' + s + '&mt=8'; }
   }
   // Nothing is redirected here any more. The page is drawn first, and the script after the store buttons opens the
-  // store once it is on screen. Reason (seen on a real iPhone, 2027-01-01): Facebook's and Messenger's browser on
-  // iPhone refuses a jump to the App Store that was not started by a tap, and the old jump from here left a blank page.
-  // In that browser a tap on the store button does open the App Store, so there we wait for the tap.
+  // store once it is on screen. Reason (seen on a real iPhone, 2027-01-01): in Facebook's and Messenger's browser on
+  // iPhone the old jump from here, made before the page was drawn, left a blank page. A jump made after the page is
+  // drawn opened the App Store in Facebook on that phone (tested with a 700 ms wait), and a tap on the button always did.
+  // So there we wait 700 ms, as tested, and the button stays on screen if the jump is refused.
   var isAndroid = /android/i.test(ua);
   var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var inMeta = /FBAN|FBAV|FB_IAB|FBIOS|FB4A|Messenger/i.test(ua);
-  var go = '';
+  var go = '', wait = 300;
   if (isAndroid) { go = play; }
-  // iPhone: open the store by itself only in Instagram and in real browsers (their name includes "Safari/").
+  else if (isIOS && inMeta) { go = apple; wait = 700; }
+  // iPhone otherwise: open the store by itself only in Instagram and in real browsers (their name includes "Safari/").
   // Every other in app browser on iPhone waits for the tap.
-  else if (isIOS && !inMeta && (/Instagram/i.test(ua) || /Safari\//.test(ua))) { go = apple; }
-  window.OFME_STORE = { apple: apple, play: play, go: go, phone: isAndroid ? 'android' : isIOS ? 'ios' : '' };
+  else if (isIOS && (/Instagram/i.test(ua) || /Safari\//.test(ua))) { go = apple; }
+  window.OFME_STORE = { apple: apple, play: play, go: go, wait: wait, phone: isAndroid ? 'android' : isIOS ? 'ios' : '' };
 })();
 </script>
 <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -125,7 +127,7 @@
     var seen = false;
     try { seen = sessionStorage.getItem('ofme_go') === '1'; sessionStorage.setItem('ofme_go', '1'); } catch (e) {}
     if (seen) { return; }
-    var go = function () { setTimeout(function () { location.href = st.go; }, 300); };
+    var go = function () { setTimeout(function () { location.href = st.go; }, st.wait || 300); };
     if (window.requestAnimationFrame) { requestAnimationFrame(function () { requestAnimationFrame(go); }); } else { go(); }
   })();</script>
   <p class="small">© 2026 Beame Technologies LLC. All rights reserved. OfMe and the OfMe logo are trademarks of Beame Technologies LLC. Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
